@@ -1,0 +1,5 @@
+roboflow
+pyserial
+opencv-python
+python-dotenv
+ultralytics

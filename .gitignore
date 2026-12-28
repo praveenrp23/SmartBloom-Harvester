@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Temporary test outputs & model weights
+*.pt
+
+# OS files
+.DS_Store
+Thumbs.db
