@@ -27,7 +27,7 @@ To stay within the suction limits of a lightweight 12V pump (and match market gr
 
 ## Repository Structure
 ```text
-flowd-harvester/
+Smartbloom-Harvester/
 ├── code/
 │   ├── final_system.py          # Main YOLOv11 detection + PySerial ('H') + Simulation Mode
 │   ├── harvest_decision.py      # Vision-only decision logic (counts blooms vs. buds)
@@ -39,8 +39,8 @@ flowd-harvester/
 │   ├── hardware_bom.md          # Coaxial Vacuum-Shear, Prototype & Field BOMs + Wiring
 │   └── literature_review.md     # Key findings from floriculture robotics papers
 ├── images/
-│   └── PUT_SCREENSHOTS_HERE.txt # Instructions for adding dataset & output screenshots
-├── .env.example                 # Template for ROBOFLOW_API_KEY
+│   └── prediction.png
+|   └── roboflow_dataset.png     
 ├── .gitignore                   # Excludes .env, caches, and temporary test images
 ├── LICENSE                      # MIT License
 ├── requirements.txt             # Python dependencies
@@ -53,7 +53,7 @@ flowd-harvester/
    pip install -r requirements.txt
    ```
 2. **Configure your Roboflow API key safely:**
-   Copy `.env.example` to `.env` and add your key (never commit `.env` to GitHub):
+   Add your key :
    ```env
    ROBOFLOW_API_KEY=your_roboflow_api_key_here
    ```
