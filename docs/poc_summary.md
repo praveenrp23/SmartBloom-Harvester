@@ -12,19 +12,21 @@ Automate selective harvesting of loose Chrysanthemum flowers in Indian open fiel
 
 ## 3. Hardware-Software Co-Design Rule
 To keep pneumatic requirements lightweight and affordable:
-* Clearance tube sizing: $D_{tube} = D_{max} + C$ (e.g., 7 cm max flower diameter + 1.5 cm clearance ≈ 8.5 cm, or 5 cm for compact benchtop tests).
-* Any flower below **4 cm diameter** (where a compact 12V vacuum pump struggles to generate sufficient lift) is classified as a **bud** in software and left on the plant to mature for the next cycle.
+* Clearance tube sizing: $D_{tube} = D_{max} + C$ (e.g., 7 cm max flower diameter + 1.5 cm clearance ≈ 8.5 cm). The 5 cm tube is for benchtop tests only, with flower heads small enough to fit it; full-size blooms need the wider tube.
+* Any flower below **4 cm diameter** (where a compact 12V vacuum pump struggles to generate sufficient lift) is classified as a **bud** in software and left on the plant to mature for the next cycle. The software applies this only when `PIXELS_PER_CM` is calibrated.
 
 ## 4. Dual-Arm Cycle-Time Analysis (Theoretical)
 * **Single-Arm Sequential Cycle (~9 sec/flower):** Move to flower (1s) → Cut (1s) → Travel to basket (3s) → Drop (1s) → Return to plant (3s). Roughly 70% of cycle time is spent travelling.
 * **Asynchronous Dual-Arm / Coaxial Vacuum-Shear (~2–3 sec/flower):** Decoupling cutting from transport allows continuous snipping while vacuum suction transports severed blooms directly to a collection basket.
 
 ## 5. Estimated Economic Comparison
+*Design targets and rough estimates, not measured results.*
+
 | Metric | Manual Labour | Proposed Robot (Target) |
 | :--- | :--- | :--- |
 | **Daily Operating Cost** | ₹500 – ₹800 / person | ~₹20 (electricity) |
-| **Availability** | Seasonal shortages | 24/7 |
-| **Consistency** | Fatigue after ~4 hours | Continuous |
+| **Availability** | Seasonal shortages | 24/7 (target) |
+| **Consistency** | Fatigue after ~4 hours | Continuous (target) |
 | **Target Unit Cost** | N/A | ₹8,000 – ₹12,000 |
 
 ## 6. Mechanical Bottleneck & Archive Note
