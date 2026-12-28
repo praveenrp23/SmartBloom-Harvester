@@ -48,7 +48,7 @@ def analyze(image_path):
 
     from roboflow import Roboflow
 
-    model = Roboflow(api_key=api_key).workspace().project("flode").version(2).model
+    model = Roboflow(api_key=api_key).workspace().project("flowd").version(2).model
     response = model.predict(image_path, confidence=50, overlap=30).json()
     return classify(response.get("predictions", []), ppc)
 
