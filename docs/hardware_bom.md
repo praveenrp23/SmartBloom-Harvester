@@ -35,3 +35,5 @@
 * **Red Wire (Servo VCC)** → **5V Pin** (Arduino)
 * **Brown / Black Wire (Servo GND)** → **GND Pin** (Arduino)
 * **Orange / Yellow Wire (Servo Signal)** → **Digital Pin 9** (Arduino)
+
+> **Power note:** The Arduino 5V pin is suitable only for a light, no-load SG90 bench test. Power MG996R servos from a separate 5-6 V supply rated for their stall current (allow about 2.5 A per servo), and connect that supply's ground to the Arduino GND.
