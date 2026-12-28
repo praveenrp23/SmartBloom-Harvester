@@ -48,6 +48,23 @@ SmartBloom-Harvester/
 ```
 
 ## Results
+**Model:** YOLOv11 object detection (Fast), `flowd/2` on Roboflow
+**Dataset:** 42 images, 2 classes (`flower`, `bud`)
+
+| Metric (validation set) | Value |
+| :--- | :--- |
+| mAP@50 | 64.8% |
+| Precision | 65.2% |
+| Recall | 66.9% |
+| F1 | 66.1% |
+
+| Class | AP@50 (validation set) |
+| :--- | :--- |
+| flower | 78.0% |
+| bud | 51.0% |
+
+*Small dataset, so treat these as early PoC results. Bud detection is the weaker class; more labelled bud images are the next step.*
+
 ![Sample prediction](images/prediction.png)
 ![Roboflow dataset](images/roboflow_dataset.png)
 
