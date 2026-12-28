@@ -1,4 +1,7 @@
+"""Run inference and save an annotated image. Run: python code/test_robot.py [image]"""
 import os
+import sys
+
 from dotenv import load_dotenv
 from roboflow import Roboflow
 
@@ -8,15 +11,10 @@ api_key = os.getenv("ROBOFLOW_API_KEY")
 if not api_key:
     raise ValueError("Missing ROBOFLOW_API_KEY environment variable.")
 
-# 1. Connect to Roboflow YOLOv11 model
-rf = Roboflow(api_key=api_key)
-project = rf.workspace().project("flode")
-model = project.version(2).model
+image_path = sys.argv[1] if len(sys.argv) > 1 else "test.jpg"
 
-# 2. Run detection and save annotated output
-print("Reading 'test.jpg'...")
-model.predict("test.jpg").save("prediction.jpg")
+model = Roboflow(api_key=api_key).workspace().project("flode").version(2).model
 
-print("------------------------------------------------")
+print(f"Reading '{image_path}'...")
+model.predict(image_path, confidence=50, overlap=30).save("prediction.jpg")
 print("DONE! Check your folder for 'prediction.jpg'")
-print("------------------------------------------------")
