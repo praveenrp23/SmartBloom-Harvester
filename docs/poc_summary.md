@@ -5,7 +5,7 @@ Automate selective harvesting of loose Chrysanthemum flowers in Indian open fiel
 
 ## 2. Operational Logic (Detect-Decide-Act)
 1. **Image Acquisition:** Load a test image (live webcam capture not yet integrated).
-2. **AI Inference:** Run custom-trained YOLOv11 model (`flode` v2 on Roboflow).
+2. **AI Inference:** Run custom-trained YOLOv11 model (`flowd` v2 on Roboflow).
 3. **Classification:** Separate detections into `flower` (mature bloom) and `bud` (immature).
 4. **Threshold Check:** Trigger harvest only when `class == "flower"`, confidence > 50% and, if calibrated, diameter ≥ 4 cm.
 5. **Actuation:** Send `'H'` over USB Serial (`9600 baud`) to Arduino Uno; fall back to Simulation Mode if hardware is absent.
