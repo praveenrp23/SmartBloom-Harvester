@@ -13,7 +13,7 @@ if not api_key:
 
 image_path = sys.argv[1] if len(sys.argv) > 1 else "test.jpg"
 
-model = Roboflow(api_key=api_key).workspace().project("flode").version(2).model
+model = Roboflow(api_key=api_key).workspace().project("flowd").version(2).model
 
 print(f"Reading '{image_path}'...")
 model.predict(image_path, confidence=50, overlap=30).save("prediction.jpg")
