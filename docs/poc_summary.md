@@ -4,10 +4,10 @@
 Automate selective harvesting of loose Chrysanthemum flowers in Indian open fields by distinguishing mature blooms from immature buds using Computer Vision (YOLOv11) and actuating a low-cost robotic cutter via an Arduino Uno.
 
 ## 2. Operational Logic (Detect-Decide-Act)
-1. **Image Acquisition:** Capture frame from webcam / test image.
+1. **Image Acquisition:** Load a test image (live webcam capture not yet integrated).
 2. **AI Inference:** Run custom-trained YOLOv11 model (`flode` v2 on Roboflow).
 3. **Classification:** Separate detections into `flower` (mature bloom) and `bud` (immature).
-4. **Threshold Check:** Trigger harvest only when `class == "flower"` and confidence > 50%.
+4. **Threshold Check:** Trigger harvest only when `class == "flower"`, confidence > 50% and, if calibrated, diameter ≥ 4 cm.
 5. **Actuation:** Send `'H'` over USB Serial (`9600 baud`) to Arduino Uno; fall back to Simulation Mode if hardware is absent.
 
 ## 3. Hardware-Software Co-Design Rule
@@ -27,7 +27,7 @@ To keep pneumatic requirements lightweight and affordable:
 | **Daily Operating Cost** | ₹500 – ₹800 / person | ~₹20 (electricity) |
 | **Availability** | Seasonal shortages | 24/7 (target) |
 | **Consistency** | Fatigue after ~4 hours | Continuous (target) |
-| **Target Unit Cost** | N/A | ₹8,000 – ₹12,000 |
+| **Target Unit Cost** | N/A | ₹8,000 – ₹12,000 (goal; current BOM estimate ₹14,000 – ₹16,000) |
 
 ## 6. Mechanical Bottleneck & Archive Note
-While the software pipeline and serial handshake work cleanly, fabricating a jam-free sliding guillotine cutter with a reliable V-notch vacuum seal inside a PVC capture tube proved impractical with hobby-grade parts and tooling. Project development is archived here as an open-source R&D reference.
+While the software pipeline and serial command logic are implemented, fabricating a jam-free sliding guillotine cutter with a reliable V-notch vacuum seal inside a PVC capture tube proved impractical with hobby-grade parts and tooling. Project development is archived here as an open-source R&D reference.
